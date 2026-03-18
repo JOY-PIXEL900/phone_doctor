@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHONE DOCTOR | Pricing</title>
+  <meta name="description" content="PHONE DOCTOR pricing &mdash; transparent price ranges for all services and products. 100&ndash;5000 KES." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-hero { background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%); }
+    .page-hero h1, .page-hero p, .page-hero .section-label { color: rgba(255,255,255,0.9); }
+    .page-hero h1 span { color: var(--cyan-light); }
+    .page-hero .divider { background: linear-gradient(90deg, var(--cyan), var(--purple-light)); }
+    .breadcrumb { display:flex; align-items:center; gap:8px; font-size:0.85rem; color:rgba(255,255,255,0.55); margin-bottom:18px; }
+    .breadcrumb a { color:var(--cyan-light); font-weight:700; }
+
+    .pricing-note {
+      background: linear-gradient(135deg, var(--navy), var(--purple));
+      color: #fff; padding: 20px 28px; border-radius: var(--radius-md);
+      margin-bottom: 48px; display: flex; align-items: flex-start; gap: 14px; font-size: 0.95rem;
+    }
+    .pricing-note .note-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+    .pricing-note p { color: rgba(255,255,255,0.9); margin: 0; }
+
+    .pricing-category {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700;
+      color: var(--navy); margin: 48px 0 20px; padding-left: 16px;
+      border-left: 4px solid var(--cyan);
+    }
+
+    .pricing-table-wrap {
+      overflow-x: auto; border-radius: var(--radius-lg);
+      box-shadow: 0 4px 24px rgba(26,31,110,0.09); margin-bottom: 16px;
+    }
+    .pricing-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      background: rgba(255,255,255,0.45); backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px); border: 1.5px solid rgba(255,255,255,0.65);
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .pricing-table thead tr { background: linear-gradient(135deg, var(--navy), var(--purple)); }
+    .pricing-table th { padding: 15px 20px; font-family: 'Lato', sans-serif; font-weight: 700; font-size: 0.88rem; color: #fff; text-align: left; letter-spacing: 0.04em; text-transform: uppercase; }
+    .pricing-table tbody tr { border-top: 1px solid rgba(26,31,110,0.06); transition: background 0.2s; }
+    .pricing-table tbody tr:hover { background: rgba(255,255,255,0.4); }
+    .pricing-table td { padding: 14px 20px; color: var(--text-mid); font-size: 0.92rem; }
+    .pricing-table td:first-child { font-weight: 700; color: var(--text-dark); }
+    .price-badge {
+      display: inline-flex; align-items: center;
+      background: linear-gradient(135deg, var(--cyan-glass), rgba(0,201,212,0.22));
+      color: var(--navy); font-weight: 700; padding: 4px 12px; border-radius: 12px;
+      font-size: 0.85rem; border: 1px solid var(--cyan); white-space: nowrap;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, var(--navy), var(--purple));
+      border-radius: var(--radius-lg); padding: 50px 44px; text-align: center;
+      margin-top: 48px; color: #fff;
+      box-shadow: 0 12px 40px rgba(26,31,110,0.22);
+    }
+    .cta-box h2 { color: #fff; margin-bottom: 12px; }
+    .cta-box p  { color: rgba(255,255,255,0.78); margin-bottom: 28px; }
+    .cta-box .btn-outline { border-color: rgba(255,255,255,0.5); color: #fff; background: rgba(255,255,255,0.1); }
+    .cta-box .btn-outline:hover { background: rgba(255,255,255,0.22); }
+  </style>
+</head>
+<body>
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="PHONE DOCTOR Home">
+      <img src="logo.png" alt="Phone Doctor Logo">
+      <div class="nav-logo-text">
+        <span class="nav-logo-main">PHONE DOCTOR</span>
+      </div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html"    class="nav-link active">Home</a></li>
+      <li><a href="services.html" class="nav-link">Services &amp; Goods</a></li>
+      <li><a href="pricing.html"  class="nav-link">Pricing</a></li>
+      <li><a href="about.html"    class="nav-link">Why Choose Us</a></li>
+      <li><a href="contact.html"  class="nav-link">Contact Us</a></li>
+    </ul>
+    <a href="contact.html" class="btn btn-primary nav-cta" style="padding:10px 22px;font-size:0.88rem;">Get a Quote</a>
+    <button class="nav-burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <ul class="nav-mobile" role="list" aria-label="Mobile navigation">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services &amp; Goods</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">Why Choose Us</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+  </ul>
+</nav>
+
+<header class="page-hero" aria-label="Pricing page header">
+  <div class="orb orb-mint" style="width:400px;height:400px;top:-100px;right:-80px;opacity:0.25;"></div>
+  <div class="orb orb-blush" style="width:300px;height:300px;bottom:0;left:-60px;opacity:0.18;"></div>
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span>&rsaquo;</span><span aria-current="page">Pricing</span>
+    </nav>
+    <span class="section-label" style="color:var(--cyan-light);">Transparent &amp; Affordable</span>
+    <h1>Our <span>Pricing</span></h1>
+    <div class="divider"></div>
+    <p>All services and products are competitively priced. Below are our standard price ranges &mdash; exact quotes provided after assessment.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:60px;">
+  <div class="container">
+
+    <div class="pricing-note reveal">
+      <div class="note-icon">&#128161;</div>
+      <p><strong>Transparent Pricing:</strong>Final pricing depends on the device model and extent of damage. We always give you a quote before starting any work.</p>
+    </div>
+
+    <!-- PHONE REPAIRS -->
+    <h3 class="pricing-category reveal">Phone Repair Services</h3>
+    <div class="pricing-table-wrap reveal">
+      <table class="pricing-table">
+        <thead><tr><th>Service</th><th>Price Range (KES)</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Screen Replacement</td><td><span class="price-badge">Price on Request</span></td><td>Varies by brand &amp; model</td></tr>
+          <tr><td>Camera Repair</td><td><span class="price-badge">Price on Request</span></td><td>Front or rear camera</td></tr>
+          <tr><td>Charging Port Repair</td><td><span class="price-badge">Price on Request</span></td><td>Repair or full replacement</td></tr>
+          <tr><td>Wet Phone / Drying</td><td><span class="price-badge">Price on Request</span></td><td>Ultrasonic cleaning included</td></tr>
+          <tr><td>Motherboard Repair</td><td><span class="price-badge">Price on Request</span></td><td>Micro-soldering available</td></tr>
+          <tr><td>Phone Unlocking</td><td><span class="price-badge">Price on Request</span></td><td>Network, iCloud, PIN unlock</td></tr>
+          <tr><td>Charging / Power Issues</td><td><span class="price-badge">Price on Request</span></td><td>Diagnosis included</td></tr>
+          <tr><td>Battery Replacement</td><td><span class="price-badge">Price on Request</span></td><td>High-quality cells used</td></tr>
+          <tr><td>Speaker Repair</td><td><span class="price-badge">Price on Request</span></td><td>Earpiece or loudspeaker</td></tr>
+          <tr><td>Software Fix / OS Restore</td><td><span class="price-badge">Price on Request</span></td><td>Data preserved where possible</td></tr>
+          <tr><td>Other Phone Repairs</td><td><span class="price-badge">Price on Request</span></td><td>Quote on assessment</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- OTHER DEVICES -->
+    <h3 class="pricing-category reveal">Other Devices Repaired</h3>
+    <div class="pricing-table-wrap reveal">
+      <table class="pricing-table">
+        <thead><tr><th>Device</th><th>Price Range (KES)</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Laptop Repairs</td><td><span class="price-badge">Price on Request</span></td><td>Screen, keyboard, battery, software</td></tr>
+          <tr><td>TV Repairs</td><td><span class="price-badge">Price on Request</span></td><td>LED, LCD, Smart TV</td></tr>
+          <tr><td>Speaker &amp; Sound System Repairs</td><td><span class="price-badge">Price on Request</span></td><td>All types</td></tr>
+          <tr><td>Other Electrical Device Repairs</td><td><span class="price-badge">Price on Request</span></td><td>Quote on assessment</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PRODUCTS -->
+    <h3 class="pricing-category reveal">Products For Sale</h3>
+    <div class="pricing-table-wrap reveal">
+      <table class="pricing-table">
+        <thead><tr><th>Product</th><th>Price Range (KES)</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Phones</td><td><span class="price-badge">Price on Request</span></td><td>New &amp; quality-certified</td></tr>
+          <tr><td>Speakers &amp; Sound Systems</td><td><span class="price-badge">Price on Request</span></td><td>Portable &amp; home systems</td></tr>
+          <tr><td>Wires &amp; Cables</td><td><span class="price-badge">Price on Request</span></td><td>USB, HDMI, electrical wires</td></tr>
+          <tr><td>Spare Parts (Phones &amp; Electronics)</td><td><span class="price-badge">Price on Request</span></td><td>Screens, batteries, ports, more</td></tr>
+          <tr><td>Headphones &amp; Earphones</td><td><span class="price-badge">Price on Request</span></td><td>Wired &amp; wireless</td></tr>
+          <tr><td>Watches &amp; Smartwatches</td><td><span class="price-badge">Price on Request</span></td><td>Fashion &amp; fitness bands</td></tr>
+          <tr><td>Phone Cases &amp; Covers</td><td><span class="price-badge">Price on Request</span></td><td>All brands</td></tr>
+          <tr><td>Screen Protectors</td><td><span class="price-badge">Price on Request</span></td><td>Tempered glass &amp; film</td></tr>
+          <tr><td>Chargers &amp; Power Banks</td><td><span class="price-badge">Price on Request</span></td><td>Fast charge available</td></tr>
+          <tr><td>All Other Phone Accessories</td><td><span class="price-badge">Price on Request</span></td><td>Ask us for availability</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ELECTRICAL -->
+    <h3 class="pricing-category reveal">Electrical Installation Services</h3>
+    <div class="pricing-table-wrap reveal">
+      <table class="pricing-table">
+        <thead><tr><th>Service</th><th>Price Range (KES)</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Residential Wiring</td><td><span class="price-badge">Price on Request</span></td><td>Quote after site visit</td></tr>
+          <tr><td>Office / Commercial Wiring</td><td><span class="price-badge">Price on Request</span></td><td>Quote after site visit</td></tr>
+          <tr><td>Solar &amp; Inverter Setup</td><td><span class="price-badge">Price on Request</span></td><td>Quote after site visit</td></tr>
+          <tr><td>Lighting Installation</td><td><span class="price-badge">Price on Request</span></td><td>LED, downlights, outdoor</td></tr>
+          <tr><td>General Electrical Installations</td><td><span class="price-badge">Price on Request</span></td><td>Quote on request</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta-box reveal">
+      <h2>Need an Exact Quote?</h2>
+      <p>Bring in your device or call us &mdash; we diagnose first and give you a transparent price before any work begins.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="contact.html" class="btn btn-cyan">Contact Us</a>
+        <a href="services.html" class="btn btn-outline">View All Services</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:8px;display:inline-flex;">
+        <img src="logo.png" alt="Phone Doctor Logo" class="nav-logo">
+            <span class="nav-logo-main">PHONE DOCTOR</span>
+          </div>
+        </a>
+        <p>Your one-stop tech and electrical solutions partner — fast, affordable, and expert service every time.</p>
+        <div class="footer-social">
+          <div class="social-btn" title="Facebook"><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">&#128217;</a></div>
+          <div class="social-btn" title="Instagram"><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">&#128248;</a></div>
+          <div class="social-btn" title="WhatsApp"><a href="https://wa.me/+254746479819" target="_blank" rel="noopener" aria-label="WhatsApp">&#128172;</a></div>
+          <div class="social-btn" title="TikTok"><a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">&#127926;</a></div>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services &amp; Goods</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="about.html">Why Choose Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html">Get a Quote</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Services links">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#repair">Phone Repair</a></li>
+          <li><a href="services.html#devices">Devices We Fix</a></li>
+          <li><a href="services.html#products">Products</a></li>
+          <li><a href="services.html#electrical">Electrical Install</a></li>
+        </ul>
+      </nav>
+      <address class="footer-col" style="font-style:normal;">
+        <h4>Contact &amp; Hours</h4>
+        <div class="footer-contact-item"><div class="footer-contact-icon">&#128205;</div><span>Meru, Kenya</span></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon">&#128222;</div><a href="tel:+254746479819" style="color:var(--text-mid)">+254 746 479 819</a></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon">&#128172;</div><a href="https://wa.me/+254746479819" target="_blank" rel="noopener" style="color:var(--text-mid)">WhatsApp Us</a></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon">&#128336;</div><span>Daily: 10:00am &ndash; 10:00pm</span></div>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 PHONE DOCTOR. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="alert" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>

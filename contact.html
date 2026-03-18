@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHONE DOCTOR | Contact Us</title>
+  <meta name="description" content="Contact PHONE DOCTOR &mdash; phone number, WhatsApp, social media, location and business hours." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-hero { background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%); }
+    .page-hero h1, .page-hero p, .page-hero .section-label { color: rgba(255,255,255,0.9); }
+    .page-hero h1 span { color: var(--cyan-light); }
+    .page-hero .divider { background: linear-gradient(90deg, var(--cyan), var(--purple-light)); }
+    .breadcrumb { display:flex; align-items:center; gap:8px; font-size:0.85rem; color:rgba(255,255,255,0.55); margin-bottom:18px; }
+    .breadcrumb a { color:var(--cyan-light); font-weight:700; }
+
+    .contact-layout { display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:start; }
+
+    .form-card { padding:44px 40px; }
+    .form-card h2 { font-size:1.7rem; margin-bottom:6px; }
+    .form-card .sub { font-size:0.95rem; color:var(--text-soft); margin-bottom:32px; }
+    .form-group { margin-bottom:20px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    label { display:block; font-size:0.85rem; font-weight:700; color:var(--text-dark); margin-bottom:7px; letter-spacing:0.03em; }
+    label .req { color:var(--purple); margin-left:2px; }
+    input, select, textarea { width:100%; padding:13px 16px; border-radius:var(--radius-sm); border:1.5px solid rgba(26,31,110,0.15); background:rgba(255,255,255,0.6); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); font-family:'Lato',sans-serif; font-size:0.95rem; color:var(--text-dark); transition:var(--transition); outline:none; }
+    input::placeholder, textarea::placeholder { color:var(--text-soft); }
+    input:focus, select:focus, textarea:focus { border-color:var(--navy); background:rgba(255,255,255,0.8); box-shadow:0 0 0 4px rgba(26,31,110,0.08); }
+    input.error, textarea.error { border-color:var(--purple); box-shadow:0 0 0 4px rgba(139,63,200,0.08); }
+    .error-msg { font-size:0.8rem; color:var(--purple); margin-top:5px; display:none; }
+    .error-msg.show { display:block; }
+    select { cursor:pointer; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231a1f6e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:38px; }
+    textarea { resize:vertical; min-height:120px; }
+    .form-footer { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:28px; flex-wrap:wrap; }
+    .privacy-note { font-size:0.8rem; color:var(--text-soft); display:flex; align-items:center; gap:6px; }
+    .submit-btn { position:relative; min-width:170px; }
+    .submit-btn .loading { display:none; }
+    .submit-btn.loading-state .loading { display:inline; }
+    .submit-btn.loading-state .label   { display:none; }
+
+    .info-panel { display:flex; flex-direction:column; gap:20px; }
+    .info-card { padding:28px 26px; }
+    .info-card-header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+    .info-icon-wrap { width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
+    .iw-navy   { background:var(--navy-glass);   border:1.5px solid rgba(26,31,110,0.2); }
+    .iw-cyan   { background:var(--cyan-glass);   border:1.5px solid rgba(0,201,212,0.3); }
+    .iw-purple { background:var(--purple-glass); border:1.5px solid rgba(139,63,200,0.22); }
+    .info-card-header h3 { font-size:1.05rem; }
+    .info-detail { display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; font-size:0.92rem; color:var(--text-mid); }
+    .info-detail .detail-icon { flex-shrink:0; font-size:1rem; margin-top:1px; }
+    .info-detail a { color:var(--navy); font-weight:700; }
+    .info-detail a:hover { text-decoration:underline; }
+
+    .social-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+    .social-link {
+      display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:50px;
+      font-size:0.88rem; font-weight:700; text-decoration:none; transition:var(--transition);
+    }
+    .sl-whatsapp { background:rgba(37,211,102,0.12); border:1.5px solid rgba(37,211,102,0.35); color:#1a8a46; }
+    .sl-whatsapp:hover { background:rgba(37,211,102,0.22); transform:translateY(-2px); }
+    .sl-facebook { background:rgba(24,119,242,0.1); border:1.5px solid rgba(24,119,242,0.3); color:#1877f2; }
+    .sl-facebook:hover { background:rgba(24,119,242,0.18); transform:translateY(-2px); }
+    .sl-instagram { background:rgba(193,53,132,0.1); border:1.5px solid rgba(193,53,132,0.28); color:#c13584; }
+    .sl-instagram:hover { background:rgba(193,53,132,0.18); transform:translateY(-2px); }
+    .sl-tiktok { background:rgba(0,0,0,0.06); border:1.5px solid rgba(0,0,0,0.15); color:#333; }
+    .sl-tiktok:hover { background:rgba(0,0,0,0.12); transform:translateY(-2px); }
+
+    .hours-table { width:100%; border-collapse:collapse; }
+    .hours-table td { padding:8px 0; font-size:0.88rem; color:var(--text-mid); }
+    .hours-table td:first-child { font-weight:700; color:var(--text-dark); width:50%; }
+    .hours-table .open { color:var(--navy); font-weight:700; }
+    .hours-table tr { border-bottom:1px solid rgba(26,31,110,0.06); }
+
+    .map-wrapper { border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--glass-shadow); border:1.5px solid rgba(255,255,255,0.6); }
+    .map-placeholder { height:260px; background:linear-gradient(135deg,rgba(0,201,212,0.1) 0%,rgba(139,63,200,0.08) 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; padding:24px; }
+    .map-placeholder h3 { font-size:1.1rem; color:var(--text-dark); }
+    .map-placeholder p  { font-size:0.88rem; color:var(--text-soft); max-width:260px; }
+    .map-address { background:rgba(255,255,255,0.65); border:1.5px solid rgba(255,255,255,0.75); border-radius:var(--radius-md); padding:10px 16px; font-size:0.9rem; color:var(--text-dark); font-weight:700; display:flex; align-items:center; gap:8px; }
+
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns:1fr; }
+      .form-row { grid-template-columns:1fr; }
+      .form-card { padding:28px 22px; }
+      .form-footer { flex-direction:column; align-items:stretch; }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="PHONE DOCTOR Home">
+      <img src="logo.png" alt="Phone Doctor Logo">
+      <div class="nav-logo-text">
+        <span class="nav-logo-main">PHONE DOCTOR</span>
+      </div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html"    class="nav-link active">Home</a></li>
+      <li><a href="services.html" class="nav-link">Services &amp; Goods</a></li>
+      <li><a href="pricing.html"  class="nav-link">Pricing</a></li>
+      <li><a href="about.html"    class="nav-link">Why Choose Us</a></li>
+      <li><a href="contact.html"  class="nav-link">Contact Us</a></li>
+    </ul>
+    <a href="contact.html" class="btn btn-primary nav-cta" style="padding:10px 22px;font-size:0.88rem;">Get a Quote</a>
+    <button class="nav-burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <ul class="nav-mobile" role="list" aria-label="Mobile navigation">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services &amp; Goods</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">Why Choose Us</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+  </ul>
+</nav>
+
+<header class="page-hero" aria-label="Contact page header">
+  <div class="orb orb-mint" style="width:350px;height:350px;top:-80px;right:-60px;opacity:0.22;"></div>
+  <div class="orb orb-blush" style="width:300px;height:300px;bottom:0;left:-50px;opacity:0.18;"></div>
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span>&rsaquo;</span><span aria-current="page">Contact Us</span>
+    </nav>
+    <span class="section-label" style="color:var(--cyan-light);">We'd Love to Hear From You</span>
+    <h1>Get in <span>Touch</span></h1>
+    <div class="divider"></div>
+    <p>Reach us by phone, WhatsApp, social media, or send us a message below. We're open daily from 10:00am to 10:00pm.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:50px;">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- FORM -->
+      <div class="form-card glass reveal">
+        <h2>Send Us a <span style="color:var(--navy);">Message</span></h2>
+        <p class="sub">Fill in the form below and we'll get back to you promptly.</p>
+        <form id="contact-form" novalidate aria-label="Contact form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name <span class="req" aria-label="required">*</span></label>
+              <input type="text" id="fname" name="fname" placeholder="e.g. John" required autocomplete="given-name" />
+              <span class="error-msg" id="fname-error">Please enter your first name.</span>
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name <span class="req" aria-label="required">*</span></label>
+              <input type="text" id="lname" name="lname" placeholder="e.g. Doe" required autocomplete="family-name" />
+              <span class="error-msg" id="lname-error">Please enter your last name.</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone / WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="+254 7XX XXX XXX" required autocomplete="tel" />
+            <span class="error-msg" id="phone-error">Please enter your phone number.</span>
+          </div>
+          <div class="form-group">
+            <label for="service">Service Interested In <span class="req" aria-label="required">*</span></label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Select a service&hellip;</option>
+              <option value="repair">Phone Repair</option>
+              <option value="devices">Other Device Repair (Laptop/TV/Speaker)</option>
+              <option value="products">Buy a Product</option>
+              <option value="electrical">Electrical Installation</option>
+              <option value="quote">General Quote / Enquiry</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="error-msg" id="service-error">Please select a service.</span>
+          </div>
+          <div class="form-group">
+            <label for="message">Message <span class="req" aria-label="required">*</span></label>
+            <textarea id="message" name="message" rows="5" placeholder="Describe your issue, what you need, or any questions you have&hellip;" required></textarea>
+            <span class="error-msg" id="message-error">Please enter a message.</span>
+          </div>
+          <div class="form-footer">
+            <p class="privacy-note">&#128274; Your info is private &amp; secure.</p>
+            <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">
+              <span class="label">Send Message</span>
+              <span class="loading">Sending&hellip;</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- INFO PANEL -->
+      <div class="info-panel">
+
+        <!-- Call & WhatsApp -->
+        <div class="info-card glass-navy reveal reveal-delay-1">
+          <div class="info-card-header">
+            <div class="info-icon-wrap iw-navy">&#128222;</div>
+            <h3>Call or WhatsApp</h3>
+          </div>
+          <div class="info-detail">
+            <span class="detail-icon">&#128222;</span>
+            <div><strong style="display:block;font-size:0.8rem;color:var(--text-soft);margin-bottom:2px;">Phone</strong>
+              <a href="tel:+254746479819">+254 746 479 819</a>
+            </div>
+          </div>
+          <div class="info-detail">
+            <span class="detail-icon">&#128172;</span>
+            <div><strong style="display:block;font-size:0.8rem;color:var(--text-soft);margin-bottom:2px;">WhatsApp</strong>
+              <a href="https://wa.me/+254746479819" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        <div class="info-card glass reveal reveal-delay-2">
+          <div class="info-card-header">
+            <div class="info-icon-wrap iw-cyan">&#127760;</div>
+            <h3>Find Us Online</h3>
+          </div>
+          <div class="social-links">
+            <a href="https://wa.me/+254746479819" target="_blank" rel="noopener" class="social-link sl-whatsapp">&#128172; WhatsApp</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link sl-facebook">&#128217; Facebook</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link sl-instagram">&#128248; Instagram</a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-link sl-tiktok">&#127926; TikTok</a>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="info-card glass-navy reveal reveal-delay-3">
+          <div class="info-card-header">
+            <div class="info-icon-wrap iw-navy">&#128205;</div>
+            <h3>Visit Our Shop</h3>
+          </div>
+          <div class="map-wrapper" role="region" aria-label="Shop location">
+            <div class="map-placeholder">
+              <div class="map-address">&#128205; MERU, Kenya</div>
+              <h3>Come Visit Us</h3>
+              <p>Walk-ins welcome daily from 10:00am to 10:00pm.</p>
+              
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Hours -->
+        <div class="info-card glass reveal reveal-delay-4">
+          <div class="info-card-header">
+            <div class="info-icon-wrap iw-cyan">&#128336;</div>
+            <h3>Business Hours</h3>
+          </div>
+          <table class="hours-table" aria-label="Opening hours">
+            <tbody>
+              <tr><td>Monday</td><td class="open">10:00am &ndash; 10:00pm</td></tr>
+              <tr><td>Tuesday</td><td class="open">10:00am &ndash; 10:00pm</td></tr>
+              <tr><td>Wednesday</td><td class="open">10:00am &ndash; 10:00pm</td></tr>
+              <tr><td>Thursday</td><td class="open">10:00am &ndash; 10:00pm</td></tr>
+              <tr><td>Friday</td><td class="open">10:00am &ndash; 10:00pm</td></tr>
+              <tr><td>Saturday</td><td class="open">10:00am &ndash; 10:00pm</td></tr>
+              <tr><td>Sunday</td><td class="open">10:00am &ndash; 10:00pm</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:8px;display:inline-flex;">
+        <img src="logo.png" alt="Phone Doctor Logo" class="nav-logo">
+            <span class="nav-logo-main">PHONE DOCTOR</span>
+          </div>
+        </a>
+        <p>Your one-stop tech and electrical solutions partner — fast, affordable, and expert service every time.</p>
+        <div class="footer-social">
+          <div class="social-btn" title="Facebook"><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">&#128217;</a></div>
+          <div class="social-btn" title="Instagram"><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">&#128248;</a></div>
+          <div class="social-btn" title="WhatsApp"><a href="https://wa.me/254746479819" target="_blank" rel="noopener" aria-label="WhatsApp">&#128172;</a></div>
+          <div class="social-btn" title="TikTok"><a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">&#127926;</a></div>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services &amp; Goods</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="about.html">Why Choose Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html">Get a Quote</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Services links">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#repair">Phone Repair</a></li>
+          <li><a href="services.html#devices">Devices We Fix</a></li>
+          <li><a href="services.html#products">Products</a></li>
+          <li><a href="services.html#electrical">Electrical Install</a></li>
+        </ul>
+      </nav>
+      <address class="footer-col" style="font-style:normal;">
+        <h4>Contact &amp; Hours</h4>
+        <div class="footer-contact-item"><div class="footer-contact-icon">&#128205;</div><span>MERU, Kenya</span></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon">&#128222;</div><a href="tel:+254746479819" style="color:var(--text-mid)">+254 746 479 819</a></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon">&#128172;</div><a href="https://wa.me/254746479819" target="_blank" rel="noopener" style="color:var(--text-mid)">WhatsApp Us</a></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon">&#128336;</div><span>Daily: 10:00am &ndash; 10:00pm</span></div>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 PHONE DOCTOR. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="alert" aria-live="polite"></div>
+<script src="script.js"></script>
+<script>
+  const form = document.getElementById('contact-form');
+  if (form) {
+    const fields = ['fname', 'lname', 'phone', 'service', 'message'];
+    function validateField(id) {
+      const el = document.getElementById(id);
+      const err = document.getElementById(id + '-error');
+      if (!el) return true;
+      const valid = el.value.trim() !== '';
+      if (err) { el.classList.toggle('error', !valid); err.classList.toggle('show', !valid); }
+      return valid;
+    }
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('blur', () => validateField(id));
+        el.addEventListener('input', () => { if (el.classList.contains('error')) validateField(id); });
+      }
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const allValid = fields.every(id => validateField(id));
+      if (!allValid) return;
+      const btn = document.getElementById('submit-btn');
+      btn.classList.add('loading-state'); btn.disabled = true;
+      setTimeout(() => {
+        btn.classList.remove('loading-state'); btn.disabled = false;
+        btn.querySelector('.label').textContent = 'Message Sent!';
+        form.reset();
+        if (typeof showToast === 'function') showToast('Thanks! We will get back to you shortly.');
+        setTimeout(() => { btn.querySelector('.label').textContent = 'Send Message'; }, 3000);
+      }, 1500);
+    });
+  }
+</script>
+</body>
+</html>

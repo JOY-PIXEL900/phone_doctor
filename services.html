@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHONE DOCTOR | Services &amp; Goods</title>
+  <meta name="description" content="PHONE DOCTOR &mdash; phone repairs, devices fixed, products sold and electrical installations." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-hero { background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%); }
+    .page-hero h1, .page-hero p, .page-hero .section-label { color: rgba(255,255,255,0.9); }
+    .page-hero h1 span { color: var(--cyan-light); }
+    .page-hero .divider { background: linear-gradient(90deg, var(--cyan), var(--purple-light)); }
+    .breadcrumb { display:flex; align-items:center; gap:8px; font-size:0.85rem; color:rgba(255,255,255,0.55); margin-bottom:18px; }
+    .breadcrumb a { color:var(--cyan-light); font-weight:700; }
+
+    .filter-bar { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:52px; }
+    .filter-btn { padding:10px 22px; border-radius:50px; border:2px solid transparent; font-family:'Lato',sans-serif; font-size:0.88rem; font-weight:700; cursor:pointer; transition:var(--transition); background:rgba(255,255,255,0.5); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-color:rgba(26,31,110,0.15); color:var(--text-mid); }
+    .filter-btn:hover, .filter-btn.active { background:linear-gradient(135deg, var(--navy), var(--purple)); color:#fff; border-color:transparent; box-shadow:0 6px 20px rgba(26,31,110,0.25); }
+
+    .cat-section { margin-bottom:80px; scroll-margin-top:100px; }
+    .cat-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:32px; flex-wrap:wrap; gap:16px; }
+    .cat-icon { font-size:2rem; margin-bottom:6px; }
+    .cat-title { font-family:'Playfair Display',serif; font-size:clamp(1.5rem,3vw,2rem); color:var(--text-dark); margin-bottom:6px; }
+    .cat-desc { font-size:0.95rem; color:var(--text-soft); max-width:460px; }
+
+    .svc-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+    .service-card { padding:28px 24px 24px; border-radius:var(--radius-lg); transition:var(--transition); position:relative; overflow:hidden; }
+    .service-card::before { content:''; position:absolute; top:0;left:0;right:0; height:3px; background:linear-gradient(90deg,var(--navy),var(--cyan)); transform:scaleX(0); transform-origin:left; transition:transform 0.35s ease; }
+    .service-card:hover { transform:translateY(-5px); box-shadow:0 20px 48px rgba(26,31,110,0.16); }
+    .service-card:hover::before { transform:scaleX(1); }
+    .sc-icon { font-size:2rem; margin-bottom:14px; display:block; }
+    .service-card h4 { font-family:'Playfair Display',serif; font-size:1.08rem; margin-bottom:8px; color:var(--text-dark); }
+    .service-card p { font-size:0.9rem; line-height:1.7; color:var(--text-mid); }
+
+    .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:18px; }
+    .product-card { padding:24px 20px; border-radius:var(--radius-lg); text-align:center; transition:var(--transition); }
+    .product-card:hover { transform:translateY(-5px); box-shadow:0 18px 44px rgba(26,31,110,0.14); }
+    .product-emoji { font-size:2.4rem; margin-bottom:12px; display:block; }
+    .product-card h4 { font-size:1rem; margin-bottom:6px; }
+    .product-card p  { font-size:0.85rem; line-height:1.6; }
+    .in-stock { display:inline-flex; align-items:center; gap:4px; margin-top:10px; font-size:0.78rem; font-weight:700; color:var(--navy); }
+
+    .cat-separator { border:none; border-top:1.5px solid rgba(26,31,110,0.08); margin:0 0 80px; }
+
+    .faq-list { display:flex; flex-direction:column; gap:12px; max-width:800px; margin:0 auto; }
+    .faq-item { border-radius:var(--radius-md); overflow:hidden; background:rgba(255,255,255,0.42); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1.5px solid rgba(255,255,255,0.6); box-shadow:0 4px 18px rgba(26,31,110,0.07); }
+    .faq-question { width:100%; padding:20px 24px; background:none; border:none; text-align:left; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; font-family:'Playfair Display',serif; font-size:1rem; color:var(--text-dark); transition:color 0.25s; }
+    .faq-question:hover { color:var(--navy); }
+    .faq-arrow { font-size:0.8rem; transition:transform 0.3s ease; color:var(--navy); flex-shrink:0; }
+    .faq-item.open .faq-arrow { transform:rotate(180deg); }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.4s ease,padding 0.3s; padding:0 24px; }
+    .faq-item.open .faq-answer { max-height:300px; padding:0 24px 20px; }
+    .faq-answer p { font-size:0.95rem; color:var(--text-mid); line-height:1.75; }
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    @media (max-width:640px) { .cat-header{flex-direction:column;align-items:flex-start;} }
+  </style>
+</head>
+<body>
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="PHONE DOCTOR Home">
+      <img src="logo.png" alt="Phone Doctor Logo">
+      <div class="nav-logo-text">
+        <span class="nav-logo-main">PHONE DOCTOR</span>
+      </div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html"    class="nav-link active">Home</a></li>
+      <li><a href="services.html" class="nav-link">Services &amp; Goods</a></li>
+      <li><a href="pricing.html"  class="nav-link">Pricing</a></li>
+      <li><a href="about.html"    class="nav-link">Why Choose Us</a></li>
+      <li><a href="contact.html"  class="nav-link">Contact Us</a></li>
+    </ul>
+    <a href="contact.html" class="btn btn-primary nav-cta" style="padding:10px 22px;font-size:0.88rem;">Get a Quote</a>
+    <button class="nav-burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <ul class="nav-mobile" role="list" aria-label="Mobile navigation">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services &amp; Goods</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">Why Choose Us</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+  </ul>
+</nav>
+
+<header class="page-hero" aria-label="Services page header">
+  <div class="orb orb-mint" style="width:400px;height:400px;top:-100px;right:-80px;opacity:0.3;"></div>
+  <div class="orb orb-blush" style="width:300px;height:300px;bottom:0;left:-60px;opacity:0.2;"></div>
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span>&rsaquo;</span><span aria-current="page">Services &amp; Goods</span>
+    </nav>
+    <span class="section-label" style="color:var(--cyan-light);">Everything We Offer</span>
+    <h1>Services &amp; <span>Goods</span></h1>
+    <div class="divider"></div>
+    <p>Browse our full range &mdash; precision phone repairs, all devices fixed, premium accessories, products for sale, and professional electrical installations.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:60px;padding-bottom:20px;" aria-label="Service filters">
+  <div class="container">
+    <div class="filter-bar reveal" role="group" aria-label="Filter by category">
+      <button class="filter-btn active" data-filter="all">All Categories</button>
+      <button class="filter-btn" data-filter="repair">Phone Repair</button>
+      <button class="filter-btn" data-filter="devices">Devices We Fix</button>
+      <button class="filter-btn" data-filter="products">Products</button>
+      <button class="filter-btn" data-filter="electrical">Electrical Install</button>
+    </div>
+  </div>
+</section>
+
+<!-- PHONE REPAIR SERVICES -->
+<section class="section cat-section" id="repair" aria-labelledby="repair-heading">
+  <div class="container">
+    <div class="cat-header reveal">
+      <div class="cat-title-wrap">
+        <div class="cat-icon" aria-hidden="true">&#128241;</div>
+        <h2 class="cat-title" id="repair-heading">Phone Repair Services <span class="badge badge-mint">Same-Day</span></h2>
+        <p class="cat-desc">All brands, all models. Backed by a 90-day parts &amp; labour warranty.</p>
+      </div>
+      <a href="contact.html" class="btn btn-outline">Book a Repair</a>
+    </div>
+    <div class="svc-cards">
+      <article class="service-card glass reveal reveal-delay-1" data-category="repair">
+        <span class="sc-icon">&#128250;</span>
+        <h4>Screen Replacement</h4>
+        <p>Cracked or unresponsive display? We fit original or premium quality screens for all major brands &mdash; Samsung, iPhone, Tecno, Infinix and more.</p>
+      </article>
+      <article class="service-card glass-navy reveal reveal-delay-2" data-category="repair">
+        <span class="sc-icon">&#128247;</span>
+        <h4>Camera Repair</h4>
+        <p>Blurry photos, cracked lens, or camera app not opening? We replace camera modules and lenses precisely for all phone models.</p>
+      </article>
+      <article class="service-card glass reveal reveal-delay-3" data-category="repair">
+        <span class="sc-icon">&#128267;</span>
+        <h4>Charging Port Repair</h4>
+        <p>Loose connection, phone not charging? We repair or replace the charging port quickly and affordably.</p>
+      </article>
+      <article class="service-card glass-navy reveal reveal-delay-4" data-category="repair">
+        <span class="sc-icon">&#128166;</span>
+        <h4>Screen Drying &amp; Wet Phone Recovery</h4>
+        <p>Dropped your phone in liquid? Bring it in immediately. We use ultrasonic cleaning and drying techniques for maximum recovery.</p>
+      </article>
+      <article class="service-card glass reveal reveal-delay-1" data-category="repair">
+        <span class="sc-icon">&#128296;</span>
+        <h4>Motherboard Repair</h4>
+        <p>Board-level repairs including micro-soldering for damaged components, short circuits, and no-power faults.</p>
+      </article>
+      <article class="service-card glass-navy reveal reveal-delay-2" data-category="repair">
+        <span class="sc-icon">&#128274;</span>
+        <h4>Phone Unlocking</h4>
+        <p>Network unlock, iCloud bypass, and PIN/pattern removal. All brands and carriers supported.</p>
+      </article>
+      <article class="service-card glass reveal reveal-delay-3" data-category="repair">
+        <span class="sc-icon">&#128267;</span>
+        <h4>Charging &amp; Power Issues</h4>
+        <p>Phone not charging, charging slowly, or turning off randomly? We diagnose and fix all power-related faults.</p>
+      </article>
+      <article class="service-card glass-navy reveal reveal-delay-4" data-category="repair">
+        <span class="sc-icon">&#128267;</span>
+        <h4>Battery Replacement</h4>
+        <p>Swollen, draining fast, or not holding charge? We replace with high-quality cells and test post-installation.</p>
+      </article>
+      <article class="service-card glass reveal reveal-delay-1" data-category="repair">
+        <span class="sc-icon">&#128266;</span>
+        <h4>Speaker Repairs</h4>
+        <p>Muffled calls, no audio, microphone not working? We diagnose and replace speakers and audio components.</p>
+      </article>
+      <article class="service-card glass-navy reveal reveal-delay-2" data-category="repair">
+        <span class="sc-icon">&#128279;</span>
+        <h4>Other Phone Problems</h4>
+        <p>Software issues, bootloops, touch faults, button repairs, fingerprint sensors &mdash; if it&rsquo;s a phone problem, we fix it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<hr class="cat-separator" />
+
+<!-- DEVICES WE FIX -->
+<section class="section cat-section" id="devices" aria-labelledby="devices-heading">
+  <div class="container">
+    <div class="cat-header reveal">
+      <div class="cat-title-wrap">
+        <div class="cat-icon">&#128421;</div>
+        <h2 class="cat-title" id="devices-heading">Devices We Repair <span class="badge badge-mint">All Brands</span></h2>
+        <p class="cat-desc">We repair a wide range of devices &mdash; not just phones.</p>
+      </div>
+      <a href="contact.html" class="btn btn-cyan">Get a Quote</a>
+    </div>
+    <div class="products-grid">
+      <article class="product-card glass reveal reveal-delay-1" data-category="devices">
+        <span class="product-emoji">&#128241;</span>
+        <h4>Smartphones</h4>
+        <p>All brands: iPhone, Samsung, Tecno, Infinix, Huawei, Xiaomi, Oppo and more.</p>
+      </article>
+      <article class="product-card glass-cyan reveal reveal-delay-2" data-category="devices">
+        <span class="product-emoji">&#128187;</span>
+        <h4>Laptops</h4>
+        <p>Screen, keyboard, battery, charging port and software repairs for all laptop brands.</p>
+      </article>
+      <article class="product-card glass reveal reveal-delay-3" data-category="devices">
+        <span class="product-emoji">&#128250;</span>
+        <h4>TVs</h4>
+        <p>LED, LCD and Smart TV repairs &mdash; screen faults, power issues, board repairs.</p>
+      </article>
+      <article class="product-card glass-cyan reveal reveal-delay-4" data-category="devices">
+        <span class="product-emoji">&#128264;</span>
+        <h4>Speakers &amp; Sound Systems</h4>
+        <p>Bluetooth speakers, home theatre systems, subwoofers and amplifier repairs.</p>
+      </article>
+      <article class="product-card glass reveal reveal-delay-1" data-category="devices">
+        <span class="product-emoji">&#9889;</span>
+        <h4>Other Electrical Devices</h4>
+        <p>Any other electrical device with a fault &mdash; bring it in and we&rsquo;ll assess it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<hr class="cat-separator" />
+
+<!-- PRODUCTS FOR SALE -->
+<section class="section cat-section" id="products" aria-labelledby="products-heading">
+  <div class="container">
+    <div class="cat-header reveal">
+      <div class="cat-title-wrap">
+        <div class="cat-icon">&#128717;</div>
+        <h2 class="cat-title" id="products-heading">Products For Sale <span class="badge badge-blush">In Stock</span></h2>
+        <p class="cat-desc">Quality products at honest prices. Walk in or enquire about delivery.</p>
+      </div>
+      <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+    </div>
+    <div class="products-grid">
+      <article class="product-card glass reveal reveal-delay-1" data-category="products">
+        <span class="product-emoji">&#128241;</span>
+        <h4>Phones</h4>
+        <p>New and quality-certified phones across all price ranges and brands.</p>
+        <span class="in-stock">&#10003; In Stock</span>
+      </article>
+      <article class="product-card glass-purple reveal reveal-delay-2" data-category="products">
+        <span class="product-emoji">&#128264;</span>
+        <h4>Speakers &amp; Sound Systems</h4>
+        <p>Bluetooth speakers, portable speakers, home systems and hi-fi equipment.</p>
+        <span class="in-stock" style="color:var(--purple);">&#10003; In Stock</span>
+      </article>
+      <article class="product-card glass reveal reveal-delay-3" data-category="products">
+        <span class="product-emoji">&#128308;</span>
+        <h4>Wires &amp; Cables</h4>
+        <p>USB-C, Lightning, Micro-USB, HDMI, electrical wires and extension cables.</p>
+        <span class="in-stock">&#10003; In Stock</span>
+      </article>
+      <article class="product-card glass-purple reveal reveal-delay-4" data-category="products">
+        <span class="product-emoji">&#128296;</span>
+        <h4>Spare Parts for Phones &amp; Electronics</h4>
+        <p>Screens, batteries, charging ports, cameras, flex cables and more.</p>
+        <span class="in-stock" style="color:var(--purple);">&#10003; In Stock</span>
+      </article>
+      <article class="product-card glass reveal reveal-delay-1" data-category="products">
+        <span class="product-emoji">&#127911;</span>
+        <h4>Headphones &amp; Earphones</h4>
+        <p>Wired and wireless headphones, earbuds and earphones for all budgets.</p>
+        <span class="in-stock">&#10003; In Stock</span>
+      </article>
+      <article class="product-card glass-purple reveal reveal-delay-2" data-category="products">
+        <span class="product-emoji">&#8987;</span>
+        <h4>Watches &amp; Smartwatches</h4>
+        <p>Stylish watches and smart fitness bands for all lifestyles.</p>
+        <span class="in-stock" style="color:var(--purple);">&#10003; In Stock</span>
+      </article>
+      <article class="product-card glass reveal reveal-delay-3" data-category="products">
+        <span class="product-emoji">&#127947;</span>
+        <h4>Phone Accessories</h4>
+        <p>Cases, covers, screen protectors, chargers, power banks, mounts and more.</p>
+        <span class="in-stock">&#10003; In Stock</span>
+      </article>
+      <article class="product-card glass-purple reveal reveal-delay-4" data-category="products">
+        <span class="product-emoji">&#128267;</span>
+        <h4>All Other Phone &amp; Electronic Accessories</h4>
+        <p>If it&rsquo;s phone or electronics-related, we likely stock it. Ask us!</p>
+        <span class="in-stock" style="color:var(--purple);">&#10003; In Stock</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<hr class="cat-separator" />
+
+<!-- ELECTRICAL INSTALLATION -->
+<section class="section cat-section" id="electrical" aria-labelledby="electrical-heading">
+  <div class="container">
+    <div class="cat-header reveal">
+      <div class="cat-title-wrap">
+        <div class="cat-icon">&#9889;</div>
+        <h2 class="cat-title" id="electrical-heading">Electrical Installations <span class="badge badge-mint">Certified</span></h2>
+        <p class="cat-desc">Professional, certified electricians for homes, offices, and commercial spaces.</p>
+      </div>
+      <a href="contact.html" class="btn btn-primary">Request Service</a>
+    </div>
+    <div class="svc-cards">
+      <article class="service-card glass reveal reveal-delay-1" data-category="electrical">
+        <span class="sc-icon">&#127968;</span>
+        <h4>Residential Wiring</h4>
+        <p>Complete house wiring, sockets, switches, and distribution board installation for new builds and rewiring projects.</p>
+      </article>
+      <article class="service-card glass-navy reveal reveal-delay-2" data-category="electrical">
+        <span class="sc-icon">&#127970;</span>
+        <h4>Office &amp; Commercial Wiring</h4>
+        <p>Data points, power outlets, lighting circuits and industrial socket installations for commercial spaces.</p>
+      </article>
+      <article class="service-card glass reveal reveal-delay-3" data-category="electrical">
+        <span class="sc-icon">&#128247;</span>
+        <h4>CCTV Installation</h4>
+        <p>Indoor/outdoor cameras, DVR/NVR setup, network configuration and remote viewing.</p>
+      </article>
+      <article class="service-card glass-navy reveal reveal-delay-4" data-category="electrical">
+        <span class="sc-icon">&#9728;</span>
+        <h4>Solar &amp; Inverter Systems</h4>
+        <p>Solar panel mounting, inverter installation, and battery bank setup for homes and businesses.</p>
+      </article>
+      <article class="service-card glass reveal reveal-delay-1" data-category="electrical">
+        <span class="sc-icon">&#128161;</span>
+        <h4>Lighting Design &amp; Install</h4>
+        <p>LED lighting, downlights, strip lighting, smart bulbs, and outdoor security lighting.</p>
+      </article>
+      <article class="service-card glass-navy reveal reveal-delay-2" data-category="electrical">
+        <span class="sc-icon">&#9889;</span>
+        <h4>General Electrical Installations</h4>
+        <p>Any other electrical installation need &mdash; fencing, sockets, boards, earthing, and more.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- FAQ -->
+<section class="section" aria-labelledby="faq-heading" style="background:rgba(255,255,255,0.15);padding-bottom:100px;">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="section-label">Got Questions?</span>
+      <h2 class="section-title" id="faq-heading">Frequently <span>Asked</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question">How long does a phone repair take? <span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-answer"><p>Most repairs such as screen replacements and battery swaps are completed within 1&ndash;3 hours same-day. Complex repairs like motherboard or water damage may take 24&ndash;48 hours.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Do you repair all phone brands? <span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-answer"><p>Yes &mdash; we repair all brands including iPhone, Samsung, Tecno, Infinix, Huawei, Xiaomi, Oppo, Nokia and others. If we don&rsquo;t have a part in stock we can source it in 1&ndash;3 days.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Do you offer a warranty on repairs? <span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-answer"><p>Yes &mdash; all repairs come with a 90-day warranty covering parts and labour. If the same fault recurs within this period, we fix it at no extra cost.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How do I get an electrical installation quote? <span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-answer"><p>Electrical quotes are done after a site visit. Contact us via phone, WhatsApp, or the contact form to arrange a free visit at a time that suits you.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:8px;display:inline-flex;">
+        <img src="logo.png" alt="Phone Doctor Logo" class="nav-logo">
+            <span class="nav-logo-main">PHONE DOCTOR</span>
+          </div>
+        </a>
+        <p>Your one-stop tech and electrical solutions partner — fast, affordable, and expert service every time.</p>
+        <div class="footer-social">
+          <div class="social-btn" title="Facebook"><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">&#128217;</a></div>
+          <div class="social-btn" title="Instagram"><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">&#128248;</a></div>
+          <div class="social-btn" title="WhatsApp"><a href="https://wa.me/+254746479819" target="_blank" rel="noopener" aria-label="WhatsApp">&#128172;</a></div>
+          <div class="social-btn" title="TikTok"><a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">&#127926;</a></div>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services &amp; Goods</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="about.html">Why Choose Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html">Get a Quote</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Services links">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#repair">Phone Repair</a></li>
+          <li><a href="services.html#devices">Devices We Fix</a></li>
+          <li><a href="services.html#products">Products</a></li>
+          <li><a href="services.html#electrical">Electrical Install</a></li>
+        </ul>
+      </nav>
+      <address class="footer-col" style="font-style:normal;">
+        <h4>Contact &amp; Hours</h4>
+        <div class="footer-contact-item"><div class="footer-contact-icon">&#128205;</div><span>Meru, Kenya</span></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon">&#128222;</div><a href="tel:+254746479819" style="color:var(--text-mid)">+254 746 479 819</a></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon">&#128172;</div><a href="https://wa.me/+254746479819" target="_blank" rel="noopener" style="color:var(--text-mid)">WhatsApp Us</a></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon">&#128336;</div><span>Daily: 10:00am &ndash; 10:00pm</span></div>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 PHONE DOCTOR. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="alert" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
